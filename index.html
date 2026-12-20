@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>أجهزة معمل الميكروبيولوجي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #1E6FD9;
+  --green-light: #3D8BF2;
+  --dark: #0B1F3A;
+  --muted: #64748b;
+  --bg: #f4f6f9;
+  --white: #fff;
+  --gold: #fde68a;
+  --line: #dbe4ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #1f2937;
+  font-family: "Cairo", sans-serif;
+  line-height: 1.75;
+}
+button, input { font: inherit; }
+header {
+  background: linear-gradient(135deg, #115e59, #14b8a6);
+  color: white;
+  padding: 22px 18px 38px;
+  border-radius: 0 0 30px 30px;
+}
+.topbar, .hero, main {
+  width: min(1120px, calc(100% - 28px));
+  margin-inline: auto;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 800; }
+.hero { text-align: center; padding-top: 23px; }
+.hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 8px 0; }
+.hero p { max-width: 720px; margin: auto; opacity: .95; }
+.hero-note { font-size: .88rem; margin-top: 12px !important; opacity: .83 !important; }
+.qr-button, .main-button {
+  border: 0;
+  border-radius: 11px;
+  padding: 9px 15px;
+  background: white;
+  color: var(--green);
+  font-weight: 800;
+  cursor: pointer;
+}
+main { padding: 22px 0 38px; }
+.toolbar {
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px #0f766e12;
+}
+.search {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #cce9e4;
+  border-radius: 12px;
+  outline: none;
+  background: #fcfffe;
+}
+.search:focus { border-color: var(--green-light); }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+.filter {
+  border: 1px solid #cfe5e1;
+  background: white;
+  color: var(--green);
+  padding: 7px 13px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.filter.active { color: white; background: var(--green); border-color: var(--green); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 20px;
+,}
+.card {
+  background: white;
+  border: 1px solid #e2eeeb;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 16px #143d3910;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+}
+.card:hover, .card:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #143d3919;
+  outline: 2px solid #9fe4d9;
+}
+.photo {
+  position: relative;
+  min-height: 165px;
+  background: linear-gradient(135deg, #d8f4ed, #effaf7);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo img[hidden] { display: none; }
+.photo .emoji {
+  font-size: 58px;
+  line-height: 1;
+}
+.photo.has-image .emoji { display: none; }
+.photo-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 1;
+  color: #fff;
+  background: #143d39bd;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: .68rem;
+}
+.card-content { padding: 13px 15px 16px; }
+.card h2 { color: var(--green); font-size: 1.08rem; margin: 0; }
+.english {
+  direction: ltr;
+  text-align: right;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.card p { margin: 8px 0 0; font-size: .92rem; }
+.key {
+  display: inline-block;
+  background: var(--gold);
+  border-radius: 7px;
+  padding: 1px 8px;
+  margin-top: 9px;
+  font-size: .82rem;
+  font-weight: 800;
+  direction: ltr;
+}
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.study, .safety {
+  background: white;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px #0f766e12;
+}
+.study h2, .safety h2 { color: var(--green); margin: 0 0 10px; }
+.study ul { list-style: none; padding: 0; margin: 0; }
+.study li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.study li:last-child { border: 0; }
+.study b { color: var(--green); }
+mark { background: var(--gold); border-radius: 4px; padding: 0 4px; }
+.safety p { margin: 5px 0; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #071c1bd9;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 10;
+}
+.modal.open { display: flex; }
+.dialog {
+  position: relative;
+  background: white;
+  width: min(760px, 100%);
+  max-height: 93vh;
+  overflow: auto;
+  border-radius: 20px;
+  padding: 21px;
+}
+.close {
+  position: sticky;
+  top: 0;
+  float: left;
+  z-index: 3;
+  border: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #e5efed;
+  color: var(--dark);
+  font-size: 19px;
+}
+.modal-photo { min-height: 225px; border-radius: 14px; margin-bottom: 8px; }
+.modal-title { color: var(--green); margin: 5px 0 0; }
+.info-block { margin-top: 13px; }
+.info-block h3 { font-size: 1rem; color: var(--green); margin: 0 0 3px; }
+.info-block p { margin: 0; }
+.info-en { color: var(--muted); direction: ltr; text-align: right; font-size: .92rem; }
+.image-credit { font-size: .78rem; color: var(--muted); margin: 5px 0 12px; }
+.image-credit a { color: var(--green); }
+.note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-right: 4px solid #eab308;
+  background: #fffbeb;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+.short-box {
+  margin-top: 18px;
+  padding: 15px;
+  background: #effaf7;
+  border: 1px solid #cce9e4;
+  border-radius: 16px;
+}
+.short-box h3 { margin: 0 0 4px; color: var(--green); }
+.short-caption { margin: 0 0 12px; font-size: .85rem; color: var(--muted); }
+.short-screen {
+  width: min(290px, 100%);
+  min-height: 285px;
+  margin: auto;
+  padding: 16px;
+  border-radius: 19px;
+  color: white;
+  text-align: center;
+  background: radial-gradient(circle at top, #22988d, #103e43 72%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.short-top { display: flex; justify-content: space-between; font-size: .78rem; opacity: .9; }
+.short-emoji { font-size: 58px; margin: 4px 0; }
+.short-line {
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 60px;
+  display: grid;
+  place-items: center;
+}
+.short-line.pop { animation: pop .35s ease; }
+@keyframes pop { from { opacity: .25; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.short-key {
+  color: #193b37;
+  background: var(--gold);
+  border-radius: 9px;
+  padding: 4px 8px;
+  font-weight: 800;
+}
+.progress {
+  height: 6px;
+  background: #ffffff40;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.progress span { display: block; height: 100%; width: 0; background: #fde68a; transition: width .45s; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 12px; }
+.action {
+  display: inline-block;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 13px;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 700;
+  background: var(--green);
+  color: white;
+}
+.action.secondary { background: #e0f2ee; color: var(--green); }
+.video-note { text-align: center; color: var(--muted); font-size: .78rem; margin: 9px 0 0; }
+
+.qr-image {
+  display: block;
+  width: min(280px, 100%);
+  margin: 12px auto;
+}
+.qr-message { text-align: center; color: var(--muted); }
+footer { text-align: center; color: var(--muted); padding: 10px 15px 25px; font-size: .85rem; }
+
+@media (max-width: 520px) {
+  .topbar, .hero, main { width: min(100% - 20px, 1120px); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .photo { min-height: 125px; }
+  .photo .emoji { font-size: 48px; }
+  .card-content { padding: 10px; }
+  .card h2 { font-size: .98rem; }
+  .card p { font-size: .83rem; }
+  .dialog { padding: 15px; }
+}
+@media (max-width: 360px) {
+  .grid { grid-template-columns: 1fr; }
+}
+  <style>
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal.shown{opacity:1;transform:none}
+.hero .photo.reveal{transform:translateY(30px) scale(1.03)}
+.hero .photo.reveal.shown{transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.hero .photo.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.hero .photo,.hero-in,.filters-band'));
+  if(!els.length) return;
+  els.forEach(function(e){ e.classList.add('reveal'); });
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('shown'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</style>
+ 
+<style>.nav{gap:10px}
+.nav a{border:1.5px solid #1E6FD9;color:#1E6FD9;background:#fff;padding:9px 18px;border-radius:4px;font-weight:800}
+.nav a[href="#grid"]{background:#1E6FD9;border-color:#1E6FD9;color:#fff}
+</style></head>
+
+<body>
+<header>
+  <div class="strip">
+    <div class="in">
+      <span><b>جامعة لوتس المنيا</b> · كلية التكنولوجيا والعلوم الصحية التطبيقية</span>
+      <span>LOTUS UNIVERSITY IN MINYA · APPLIED HEALTH SCIENCES TECHNOLOGY</span>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="in">
+      <div class="brand">
+        <div class="mark">🧫</div>
+        <div>دليل المعمل<small>MICROBIOLOGY LAB GUIDE</small></div>
+      </div>
+      <nav class="nav">
+        <a href="#grid">الأجهزة</a>
+        <a href="#study">ملخص المذاكرة</a>
+        <a href="#safety">السلامة</a>
+        <a href="microscope.html">أجزاء المجهر</a>
+      </nav>
+      <button class="qr-button" id="openQR">🔳 QR للموقع</button>
+    </div>
+  </div>
+  <div class="hero">
+    <img class="photo" src="https://lum-hero-photo-20261220.surge.sh/hero-lum12.jpg" alt="">
+    <div class="shade"></div>
+    <div class="search-wrap">
+      <form class="search-top" onsubmit="return false">
+        <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input class="search" id="search" type="search" placeholder="ابحث باسم الجهاز بالعربي أو الإنجليزي">
+      </form>
+    </div>
+    <div class="in">
+      <div class="hero-in">
+        <span class="kicker">Applied Health Sciences Technology</span>
+        <h1>أجهزة معمل<span>الميكروبيولوجي</span></h1>
+        <p>شرح عربي وإنجليزي، صور للأجهزة، وكلمات مفتاحية تساعدك في المذاكرة.</p>
+        <p class="hero-note">الصور تُحمّل من Wikimedia Commons عند الاتصال بالإنترنت. المحتوى تعليمي، والتشغيل حسب تدريب وتعليمات المعمل.</p>
+        <div class="hero-btns">
+          <a class="btn" href="microscope.html">أجزاء المجهر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="filters-band">
+  <div class="in">
+    <div class="filters" id="filters"></div>
+  </div>
+</section>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="study">
+    <h2>📚 ملخص سريع للمذاكرة</h2>
+    <ul>
+      <li><b>التعقيم:</b> <mark>Autoclave</mark> بخار وضغط • <mark>Hot Air Oven</mark> حرارة جافة • <mark>Bunsen Burner</mark> لهب.</li>
+      <li><b>التسخين:</b> <mark>Hot Plate</mark> بلا لهب مفتوح • <mark>Water Bath</mark> تسخين لطيف ومتجانس.</li>
+      <li><b>الخلط:</b> <mark>Magnetic Stirrer</mark> خلط مستمر • <mark>Vortex</mark> خلط سريع للأنابيب • <mark>Homogenizer</mark> تجنيس العينة.</li>
+      <li><b>القياس والعد:</b> <mark>Balance</mark> الكتلة • <mark>pH Meter</mark> الحموضة • <mark>Spectrophotometer</mark> الامتصاص والتركيز • <mark>Colony Counter</mark> CFU.</li>
+      <li><b>الحفظ والنمو:</b> <mark>Deep Freezer</mark> حفظ العينات • <mark>Incubator</mark> ظروف مناسبة للنمو.</li>
+      <li><b>أجهزة أخرى:</b> <mark>Centrifuge</mark> فصل بالكثافة • <mark>Microscope</mark> رؤية الأجسام الدقيقة • <mark>Water Distiller</mark> إنتاج ماء مقطر.</li>
+    </ul>
+  </section>
+
+  <section class="safety">
+    <h2>⚠️ تذكير بالسلامة</h2>
+    <p>استخدم الأجهزة بعد التدريب واتبع إجراءات المعمل. لا يُستخدم اللهب داخل وحدة تدفق الهواء الطبقي إلا إذا سمحت تعليمات المعمل بذلك.</p>
+    <p>وحدة تدفق الهواء الطبقي لا تحمي المستخدم من العوامل المعدية؛ استخدم خزانة السلامة الحيوية المناسبة عند الحاجة.</p>
+  </section>
+</main>
+
+<footer>© دليل أجهزة معمل الميكروبيولوجي</footer>
+
+<div class="modal" id="deviceModal">
+  <div class="dialog">
+    <button class="close" id="closeDevice" aria-label="إغلاق">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="modal" id="qrModal">
+  <div class="dialog" style="max-width:420px">
+    <button class="close" id="closeQR" aria-label="إغلاق">×</button>
+    <h2 style="color:var(--green);text-align:center">QR Code للموقع</h2>
+    <p class="qr-message" id="qrMessage"></p>
+    <img class="qr-image" id="qrImage" alt="QR Code" hidden>
+  </div>
+</div>
+
+<script>
+const devices = [
+  { id:"balance", ar:"الميزان التحليلي", en:"Analytical Balance", cat:"measure", emoji:"⚖️", what:"ميزان عالي الحساسية والدقة.", whatEn:"A high-precision balance.", use:"يُستخدم لوزن المواد والكميات الصغيرة بدقة عالية.", useEn:"Weighs materials very accurately.", key:"High precision • Mass", imageQuery:"analytical balance laboratory", videoQuery:"analytical balance laboratory how it works short", short:["ميزان عالي الحساسية لقياس الكتلة.","يُستخدم لوزن المواد بدقة عالية.","للحفظ: Balance = accurate mass."] },
+  { id:"autoclave", ar:"الأوتوكلاف", en:"Autoclave", cat:"sterilize", emoji:"♨️", what:"جهاز تعقيم بالبخار تحت ضغط.", whatEn:"A steam sterilizer that works under pressure.", use:"يُعقّم الأوساط والأدوات المناسبة باستخدام البخار والضغط.", useEn:"Sterilizes suitable media and tools using steam and pressure.", key:"Steam + Pressure", imageQuery:"laboratory autoclave sterilizer", videoQuery:"autoclave sterilization steam pressure short", short:["يستخدم البخار تحت الضغط.","يُستخدم لتعقيم أوساط وأدوات مناسبة.","للحفظ: Autoclave = steam + pressure."] },
+  { id:"bunsen", ar:"لهب بنسن", en:"Bunsen Burner", cat:"sterilize", emoji:"🔥", what:"موقد يعمل بالغاز وينتج لهبًا.", whatEn:"A gas-powered burner that produces a flame.", use:"يُستخدم للتسخين وبعض تطبيقات التعقيم باللهب وفق قواعد السلامة.", useEn:"Provides a flame for heating and certain sterilization tasks.", key:"Gas • Flame", imageQuery:"Bunsen burner laboratory", videoQuery:"Bunsen burner how it works laboratory short", note:"يُستخدم اللهب بحذر، ولا يوضع داخل وحدة تدفق الهواء الطبقي إلا إذا سمحت إجراءات المعمل بذلك.", short:["موقد يعمل بالغاز.","ينتج لهبًا للتسخين وبعض تطبيقات التعقيم.","للحفظ: Bunsen = flame."] },
+  { id:"centrifuge", ar:"جهاز الطرد المركزي", en:"Centrifuge", cat:"other", emoji:"🌀", what:"جهاز يدور بالعينات بسرعة عالية.", whatEn:"A device that spins samples at high speed.", use:"يفصل مكونات العينة حسب اختلاف الكثافة.", useEn:"Separates sample components according to density.", key:"High speed • Density", imageQuery:"laboratory centrifuge", videoQuery:"laboratory centrifuge how it works short", note:"يجب موازنة الأنابيب وإغلاق الغطاء قبل التشغيل، حسب تعليمات الجهاز.", short:["يدور العينة بسرعة عالية.","يساعد على فصل المكونات حسب الكثافة.","للحفظ: Centrifuge = density separation."] },
+  { id:"counter", ar:"عدّاد المستعمرات", en:"Colony Counter", cat:"measure", emoji:"🔢", what:"جهاز يساعد على عدّ المستعمرات في أطباق الزراعة.", whatEn:"A device used to count colonies on culture plates.", use:"يُستخدم لعدّ مستعمرات البكتيريا أو الفطريات وتسجيلها بوحدة CFU.", useEn:"Counts bacterial or fungal colonies, commonly recorded as CFU.", key:"Colonies • CFU", imageQuery:"colony counter microbiology laboratory", videoQuery:"microbiology colony counter CFU short", short:["يساعد على عدّ المستعمرات في الطبق.","تُسجّل النتيجة عادة بوحدة CFU.","للحفظ: Colony Counter = colony count."] },
+  { id:"freezer", ar:"الفريزر العميق", en:"Deep Freezer", cat:"storage", emoji:"❄️", what:"فريزر مخصص لدرجات حرارة منخفضة جدًا.", whatEn:"A freezer designed for very low temperatures.", use:"يُستخدم للحفظ طويل الأمد لعينات ومزارع مناسبة.", useEn:"Stores suitable samples and cultures for long periods.", key:"Very low temperature • Storage", imageQuery:"laboratory ultra low temperature freezer", videoQuery:"laboratory deep freezer sample storage short", short:["يوفر درجات حرارة منخفضة جدًا.","يساعد على حفظ عينات ومزارع لفترات طويلة.","للحفظ: Deep Freezer = long-term storage."] },
+  { id:"homogenizer", ar:"جهاز التجنيس", en:"Homogenizer", cat:"mix", emoji:"🥣", what:"جهاز يساعد على تفتيت الخلايا أو الأنسجة وتجانس العينة.", whatEn:"Breaks down cells or tissues to make a uniform sample.", use:"يُستخدم لتجنيس العينات أو إحداث تكسير ميكانيكي للخلايا.", useEn:"Used for sample homogenization and mechanical cell disruption.", key:"Homogenization • Cell disruption", imageQuery:"laboratory tissue homogenizer", videoQuery:"laboratory homogenizer how it works short", short:["يفتّت مكونات العينة.","يجعل العينة أكثر تجانسًا.","للحفظ: Homogenizer = uniform mixture."] },
+  { id:"hotplate", ar:"الطبّاخ الكهربائي", en:"Hot Plate", cat:"heat", emoji:"🍳", what:"سطح تسخين كهربائي.", whatEn:"An electric heating surface.", use:"يسخّن العينات دون استخدام لهب مفتوح.", useEn:"Heats samples without an open flame.", key:"Electric heating • No open flame", imageQuery:"laboratory hot plate", videoQuery:"laboratory hot plate how to use short", short:["مصدر تسخين كهربائي.","يسخّن دون لهب مفتوح.","للحفظ: Hot Plate = heating without flame."] },
+  { id:"oven", ar:"فرن الحرارة الجافة", en:"Hot Air Oven", cat:"sterilize", emoji:"🌡️", what:"فرن يُستخدم للتعقيم بالحرارة الجافة.", whatEn:"An oven used for dry-heat sterilization.", use:"يُستخدم للأدوات المتوافقة مع الحرارة الجافة، مثل بعض الأدوات الزجاجية والمعدنية.", useEn:"Used for dry-heat sterilization of suitable items, such as some glassware and metal tools.", key:"Dry heat", imageQuery:"laboratory hot air oven dry heat sterilizer", videoQuery:"hot air oven dry heat sterilization short", short:["يعتمد على الحرارة الجافة.","يُستخدم لأدوات تتحمل هذا النوع من الحرارة.","للحفظ: Hot Air Oven = dry heat."] },
+  { id:"incubator", ar:"الحضّانة", en:"Incubator", cat:"storage", emoji:"🧫", what:"حجرة توفر ظروفًا متحكمًا فيها.", whatEn:"A chamber that provides controlled conditions.", use:"توفر ظروفًا مناسبة لنمو الميكروبات؛ وبعض الأنواع تتحكم في الرطوبة أو CO₂، والهزّاز يساعد على التهوية والخلط.", useEn:"Provides controlled conditions for microbial growth; some models control humidity or CO₂, while shaking models aid aeration and mixing.", key:"Controlled conditions • Growth", imageQuery:"microbiology laboratory incubator", videoQuery:"microbiology incubator how it works short", short:["توفر ظروفًا متحكمًا فيها.","تساعد على نمو الميكروبات في ظروف مناسبة.","للحفظ: Incubator = controlled growth conditions."] },
+  { id:"laminar", ar:"تدفق الهواء الطبقي", en:"Laminar Air Flow", cat:"other", emoji:"💨", what:"منطقة عمل يمر فيها هواء مرشح باتجاه منظم.", whatEn:"A controlled workspace with filtered, unidirectional airflow.", use:"تساعد على تقليل تلوث منطقة العمل أو العينة.", useEn:"Helps reduce contamination of the work area or sample.", key:"Filtered airflow • Reduced contamination", imageQuery:"laminar flow cabinet laboratory", videoQuery:"laminar air flow cabinet how it works short", note:"تدفق الهواء الطبقي لا يحمي المستخدم من العوامل المعدية؛ لا يُعد بديلًا عن خزانة السلامة الحيوية.", short:["هواء مرشح باتجاه منظم.","يقلل تلوث منطقة العمل أو العينة.","للحفظ: Laminar flow = cleaner workspace."] },
+  { id:"stirrer", ar:"الخلاط المغناطيسي", en:"Magnetic Stirrer", cat:"mix", emoji:"🧲", what:"جهاز يخلط السوائل باستخدام قضيب مغناطيسي صغير.", whatEn:"Mixes liquids using a small magnetic stir bar.", use:"يوفر خلطًا مستمرًا ويساعد على تجانس المحلول.", useEn:"Provides continuous mixing and helps keep solutions uniform.", key:"Continuous liquid mixing", imageQuery:"laboratory magnetic stirrer", videoQuery:"magnetic stirrer how it works laboratory short", short:["قضيب مغناطيسي يتحرك داخل السائل.","يخلط المحلول باستمرار.","للحفظ: Magnetic Stirrer = continuous mixing."] },
+  { id:"microscope", ar:"المجهر", en:"Microscope", cat:"other", emoji:"🔬", what:"جهاز بصري لتكبير الأجسام الدقيقة.", whatEn:"An optical instrument that magnifies tiny objects.", use:"يُستخدم لملاحظة الكائنات الدقيقة والعينات المصبوغة.", useEn:"Observes microorganisms and stained specimens.", key:"Magnification • Observation", imageQuery:"laboratory microscope microbiology", videoQuery:"microbiology microscope how it works short", short:["يكبّر الأجسام الدقيقة.","يُستخدم لملاحظة الكائنات والعينات المصبوغة.","للحفظ: Microscope = magnification."] },
+  { id:"ph", ar:"جهاز قياس pH", en:"pH Meter", cat:"measure", emoji:"🧪", what:"جهاز إلكتروني لقياس قيمة pH.", whatEn:"An electronic instrument that measures pH.", use:"يقيس حموضة المحلول أو قلويته بدقة.", useEn:"Accurately measures the acidity or alkalinity of a solution.", key:"pH • Acidity / Alkalinity", imageQuery:"laboratory pH meter", videoQuery:"laboratory pH meter how it works short", short:["يقيس قيمة pH.","يحدد حموضة المحلول أو قلويته.","للحفظ: pH Meter = acidity or alkalinity."] },
+  { id:"spectro", ar:"مقياس الطيف الضوئي", en:"Spectrophotometer", cat:"measure", emoji:"🌈", what:"جهاز بصري يقيس مقدار الضوء الممتص أو النافذ عبر العينة.", whatEn:"An optical instrument that measures light absorbed or transmitted by a sample.", use:"يساعد على تقدير تركيز العينة من الامتصاص الضوئي، عادةً بمقارنة مناسبة.", useEn:"Helps estimate sample concentration from absorbance, usually with an appropriate comparison or calibration.", key:"Light absorbance • Concentration", imageQuery:"laboratory spectrophotometer", videoQuery:"spectrophotometer absorbance concentration short", short:["يقيس امتصاص الضوء في العينة.","الامتصاص يساعد على تقدير التركيز.","للحفظ: Spectrophotometer = absorbance."] },
+  { id:"vortex", ar:"الخلاط الدوّامي", en:"Vortex Mixer", cat:"mix", emoji:"🌪️", what:"خلاط سريع للأنابيب والعبوات الصغيرة.", whatEn:"A rapid mixer for tubes and small containers.", use:"يُستخدم لخلط العينات بسرعة وكفاءة.", useEn:"Rapidly and efficiently mixes samples.", key:"Rapid mixing • Small tubes", imageQuery:"laboratory vortex mixer", videoQuery:"vortex mixer how it works short", short:["يخلط الأنابيب الصغيرة بسرعة.","يناسب الخلط السريع للعينات.","للحفظ: Vortex = rapid tube mixing."] },
+  { id:"waterbath", ar:"الحمّام المائي", en:"Water Bath", cat:"heat", emoji:"🛁", what:"حوض مائي يحافظ على درجة حرارة محددة.", whatEn:"A water-filled chamber that maintains a set temperature.", use:"يوفر تسخينًا لطيفًا ومتجانسًا ومتحكمًا فيه للعينات المناسبة.", useEn:"Provides gentle, uniform, controlled heating for suitable samples.", key:"Constant temperature • Gentle heating", imageQuery:"laboratory water bath equipment", videoQuery:"laboratory water bath how it works short", short:["يسخّن العينات عبر الماء.","يحافظ على حرارة ثابتة ومتجانسة.","للحفظ: Water Bath = gentle uniform heating."] },
+  { id:"distiller", ar:"جهاز تقطير المياه", en:"Water Distiller", cat:"other", emoji:"💧", what:"جهاز يفصل الماء عن كثير من الشوائب بالتبخير ثم التكثيف.", whatEn:"Removes many impurities from water through evaporation and condensation.", use:"ينتج ماءً مقطرًا للاستخدامات المناسبة في المعمل.", useEn:"Produces distilled water for suitable laboratory uses.", key:"Evaporation • Condensation", imageQuery:"laboratory water distiller", videoQuery:"laboratory water distiller evaporation condensation short", short:["يسخّن الماء حتى يتبخر.","يُكثّف البخار لجمع الماء المقطر.","للحفظ: Distiller = evaporation + condensation."] }
+];
+
+const categories = {
+  all:"كل الأجهزة", sterilize:"التعقيم", heat:"التسخين", mix:"الخلط",
+  measure:"القياس والعد", storage:"الحضن والحفظ", other:"أجهزة أخرى"
+};
+
+const grid = document.getElementById("grid");
+const filtersBox = document.getElementById("filters");
+const search = document.getElementById("search");
+const deviceModal = document.getElementById("deviceModal");
+const modalContent = document.getElementById("modalContent");
+
+let activeCategory = "all";
+let currentDevice = null;
+let shortTimer = null;
+const imageCache = new Map();
+const imagePending = new Map();
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+Object.entries(categories).forEach(([key, label]) => {
+  const button = document.createElement("button");
+  button.className = "filter" + (key === "all" ? " active" : "");
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    activeCategory = key;
+    document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    renderCards();
+  });
+  filtersBox.appendChild(button);
+});
+
+function cardHTML(d) {
+  return `
+    <article class="card" tabindex="0" role="button" aria-label="تفاصيل ${escapeHTML(d.ar)}" data-card="${escapeHTML(d.id)}">
+      <div class="photo" data-photo="${escapeHTML(d.id)}">
+        <span class="emoji">${escapeHTML(d.emoji)}</span>
+        <img alt="${escapeHTML(d.en)}" hidden>
+        <span class="photo-tag">Wikimedia Commons</span>
+      </div>
+      <div class="card-content">
+        <h2>${escapeHTML(d.ar)}</h2>
+        <div class="english">${escapeHTML(d.en)}</div>
+        <p>${escapeHTML(d.use)}</p>
+        <span class="key">${escapeHTML(d.key)}</span>
+      </div>
+    </article>`;
+}
+
+function renderCards() {
+  const q = search.value.trim().toLocaleLowerCase();
+  const filtered = devices.filter(d => {
+    const categoryMatch = activeCategory === "all" || d.cat === activeCategory;
+    const text = [d.ar, d.en, d.what, d.use, d.key].join(" ").toLocaleLowerCase();
+    return categoryMatch && text.includes(q);
+  });
+
+  grid.innerHTML = filtered.length
+    ? filtered.map(cardHTML).join("")
+    : '<div class="empty">لا توجد أجهزة مطابقة للبحث.</div>';
+
+  grid.querySelectorAll("[data-card]").forEach(card => {
+    const open = () => openDevice(card.dataset.card);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+
+  watchVisiblePhotos();
+}
+
+let photoObserver = null;
+function watchVisiblePhotos() {
+  if (photoObserver) photoObserver.disconnect();
+  const photos = document.querySelectorAll("#grid .photo[data-photo]");
+
+  if (!("IntersectionObserver" in window)) {
+    photos.forEach(photo => {
+      const d = devices.find(item => item.id === photo.dataset.photo);
+      if (d) ensureImage(d);
+    });
+    return;
+  }
+
+  photoObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const d = devices.find(item => item.id === entry.target.dataset.photo);
+        if (d) ensureImage(d);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "180px" });
+
+  photos.forEach(photo => photoObserver.observe(photo));
+}
+
+function plainText(html) {
+  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+  return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+async function searchCommons(query) {
+  const params = new URLSearchParams({
+    action: "query", generator: "search", gsrsearch: query, gsrnamespace: "6",
+    gsrlimit: "8", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "900",
+    format: "json", origin: "*"
+  });
+  const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+  if (!response.ok) throw new Error("تعذر تحميل الصور");
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+  const page = pages.find(item => {
+    const info = item.imageinfo?.[0];
+    return info && (info.thumburl || info.url) && (!info.mime || info.mime.startsWith("image/"));
+  });
+  if (!page) return null;
+  const info = page.imageinfo[0];
+  const meta = info.extmetadata || {};
+  return {
+    thumb: info.thumburl || info.url,
+    page: info.descriptionurl || "https://commons.wikimedia.org/",
+    title: page.title || "Wikimedia Commons image",
+    license: plainText(meta.LicenseShortName?.value || meta.UsageTerms?.value || "راجع صفحة الصورة"),
+    artist: plainText(meta.Artist?.value || "")
+  };
+}
+
+function applyImage(deviceId, info) {
+  document.querySelectorAll(`.photo[data-photo="${deviceId}"]`).forEach(photo => {
+    const img = photo.querySelector("img");
+    if (!img) return;
+    img.alt = info.title.replace(/^File:/, "").replaceAll("_", " ");
+    img.onload = () => { img.hidden = false; photo.classList.add("has-image"); };
+    img.onerror = () => { img.hidden = true; photo.classList.remove("has-image"); };
+    img.src = info.thumb;
+    if (img.complete && img.naturalWidth > 0) { img.hidden = false; photo.classList.add("has-image"); }
+  });
+
+  const credit = document.getElementById("imageCredit");
+  if (credit && credit.dataset.credit === deviceId) {
+    credit.replaceChildren();
+    const link = document.createElement("a");
+    link.href = info.page.startsWith("https://commons.wikimedia.org/") ? info.page : "https://commons.wikimedia.org/";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = info.title.replace(/^File:/, "").replaceAll("_", " ");
+    credit.append("مصدر الصورة: ", link, document.createTextNode(" — Wikimedia Commons"));
+    if (info.artist) credit.append(document.createTextNode(" · صاحب العمل: " + info.artist));
+    credit.append(document.createTextNode(" · الترخيص: " + info.license + "."));
+  }
+}
+
+function ensureImage(d) {
+  if (imageCache.has(d.id)) {
+    const cached = imageCache.get(d.id);
+    if (cached) applyImage(d.id, cached);
+    return Promise.resolve(cached);
+  }
+  if (imagePending.has(d.id)) return imagePending.get(d.id);
+  const task = (async () => {
+    try {
+      let result = await searchCommons(d.imageQuery + " filetype:bitmap");
+      if (!result) result = await searchCommons(d.imageQuery);
+      return result;
+    } catch { return null; }
+  })().then(result => {
+    imageCache.set(d.id, result);
+    imagePending.delete(d.id);
+    if (result) applyImage(d.id, result);
+    return result;
+  });
+  imagePending.set(d.id, task);
+  return task;
+}
+
+function openDevice(id) {
+  const d = devices.find(item => item.id === id);
+  if (!d) return;
+  currentDevice = d;
+  clearTimeout(shortTimer);
+  const videoSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(d.videoQuery + " #shorts");
+  const extraLink = d.id === "microscope"
+    ? `<a class="action" href="microscope.html">🔬 افتحي صفحة أجزاء المجهر</a>`
+    : "";
+
+  modalContent.innerHTML = `
+    <div class="photo modal-photo" data-photo="${escapeHTML(d.id)}">
+      <span class="emoji">${escapeHTML(d.emoji)}</span>
+      <img alt="${escapeHTML(d.en)}" hidden>
+      <span class="photo-tag">Wikimedia Commons</span>
+    </div>
+    <div class="image-credit" id="imageCredit" data-credit="${escapeHTML(d.id)}">جاري تحميل مصدر الصورة...</div>
+    <h2 class="modal-title">${escapeHTML(d.ar)}</h2>
+    <div class="english">${escapeHTML(d.en)}</div>
+    <div class="info-block"><h3>ما هو الجهاز؟</h3><p>${escapeHTML(d.what)}</p><p class="info-en">${escapeHTML(d.whatEn)}</p></div>
+    <div class="info-block"><h3>الاستخدام</h3><p>${escapeHTML(d.use)}</p><p class="info-en">${escapeHTML(d.useEn)}</p></div>
+    <div class="info-block"><h3>كلمات مفتاحية للحفظ 🔑</h3><span class="key">${escapeHTML(d.key)}</span></div>
+    ${d.note ? `<div class="note">⚠️ ${escapeHTML(d.note)}</div>` : ""}
+    <section class="short-box">
+      <h3>🎬 ملخص مرئي قصير — 12 ثانية</h3>
+      <p class="short-caption">ثلاث لقطات سريعة تلخص فكرة الجهاز واستخدامه.</p>
+      <div class="short-screen">
+        <div class="short-top"><span>MICRO SHORT</span><span id="shortCounter">جاهز</span></div>
+        <div class="short-emoji">${escapeHTML(d.emoji)}</div>
+        <div class="short-line" id="shortLine">اضغطي تشغيل لعرض الخلاصة.</div>
+        <div class="short-key">${escapeHTML(d.key)}</div>
+        <div class="progress"><span id="shortProgress"></span></div>
+      </div>
+      <div class="actions">
+        <button class="action" id="playShort">▶ شغّلي الملخص</button>
+        ${extraLink}
+        <a class="action secondary" href="${escapeHTML(videoSearch)}" target="_blank" rel="noopener">🔎 ابحثي عن YouTube Shorts</a>
+      </div>
+    </section>`;
+
+  deviceModal.classList.add("open");
+  ensureImage(d);
+  document.getElementById("playShort").addEventListener("click", playShort);
+}
+
+function playShort() {
+  if (!currentDevice) return;
+  clearTimeout(shortTimer);
+  const line = document.getElementById("shortLine");
+  const counter = document.getElementById("shortCounter");
+  const progress = document.getElementById("shortProgress");
+  const button = document.getElementById("playShort");
+  const summaries = currentDevice.short;
+  let index = 0;
+  progress.style.width = "0%";
+  button.textContent = "▶ إعادة الملخص";
+  function showNext() {
+    if (!deviceModal.classList.contains("open") || index >= summaries.length) {
+      counter.textContent = "اكتمل الملخص";
+      return;
+    }
+    line.classList.remove("pop");
+    void line.offsetWidth;
+    line.textContent = summaries[index];
+    line.classList.add("pop");
+    counter.textContent = `المشهد ${index + 1} / ${summaries.length}`;
+    progress.style.width = `${((index + 1) / summaries.length) * 100}%`;
+    index++;
+    shortTimer = setTimeout(showNext, 4000);
+  }
+  showNext();
+}
+
+function closeDeviceModal() {
+  deviceModal.classList.remove("open");
+  clearTimeout(shortTimer);
+  currentDevice = null;
+}
+
+document.getElementById("closeDevice").addEventListener("click", closeDeviceModal);
+deviceModal.addEventListener("click", event => { if (event.target === deviceModal) closeDeviceModal(); });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeDeviceModal();
+    document.getElementById("qrModal").classList.remove("open");
+  }
+});
+
+search.addEventListener("input", renderCards);
+renderCards();
+
+const qrModal = document.getElementById("qrModal");
+document.getElementById("openQR").addEventListener("click", () => {
+  const message = document.getElementById("qrMessage");
+  const image = document.getElementById("qrImage");
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    message.textContent = "امسح الكود لفتح هذا الموقع.";
+    image.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(location.href);
+    image.hidden = false;
+  } else {
+    message.textContent = "ارفعي الموقع أولًا على رابط عام مثل Netlify أو GitHub Pages ثم افتحيه ليظهر QR Code.";
+    image.hidden = true;
+  }
+  qrModal.classList.add("open");
+});
+document.getElementById("closeQR").addEventListener("click", () => qrModal.classList.remove("open"));
+qrModal.addEventListener("click", event => { if (event.target === qrModal) qrModal.classList.remove("open"); });
+</script>
+  
+  <style>
+/* ===== الشريط العلوي والـ hero الجديد ===== */
+header{background:#0e141b;border-radius:0;padding:0;color:#fff}
+.strip{background:#0e141b;color:#9fb0c4;font-size:.72rem;border-bottom:1px solid #1c2733}
+.strip .in{width:min(1240px,calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;gap:14px;padding:9px 0;flex-wrap:wrap}
+.strip b{color:#dce7f3;font-weight:600}
+header .topbar{width:100%;max-width:none;margin:0;background:#fff;color:#0d1b2a;padding:0}
+header .topbar .in{width:min(1240px,calc(100% - 36px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;height:80px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;color:#0d1b2a}
+.mark{width:40px;height:40px;border:1.5px solid #1E6FD9;display:grid;place-items:center;border-radius:6px;font-weight:800;color:#1E6FD9}
+.brand small{display:block;font-size:.68rem;letter-spacing:1.6px;color:#7d8792;font-weight:600;margin-top:3px}
+.nav{display:flex;align-items:center;gap:26px;font-size:.8rem;font-weight:700;color:#4d5763}
+.nav a{color:inherit;text-decoration:none}
+header .qr-button{background:#1E6FD9;color:#fff;padding:13px 22px;border-radius:4px;font-weight:800;font-size:.8rem;border:0}
+.hero{position:relative;overflow:hidden;background:#0e141b;color:#fff;text-align:right;padding:0;max-width:none;width:100%;margin:0}
+.hero .photo{display:block;width:100%;height:auto}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,14,22,.97) 0%,rgba(8,14,22,.95) 38%,rgba(8,14,22,.72) 56%,rgba(8,14,22,.24) 76%,rgba(8,14,22,0) 92%)}
+.hero .in{position:absolute;inset:0;width:min(1240px,calc(100% - 36px));margin:auto;display:flex;align-items:center}
+.hero-in{max-width:520px;text-align:right;margin-left:auto;margin-right:0}
+.kicker{display:inline-block;border:1px solid rgba(61,139,242,.75);color:#8fc0ff;font-size:.62rem;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;direction:ltr;padding:9px 16px;margin-bottom:24px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.2;margin:0;font-weight:900;text-align:right}
+.hero h1 span{display:block;color:#4f9bff}
+.hero p{margin:18px 0 0;font-size:1rem;color:#cfdbe8;line-height:1.95;max-width:none;text-align:right}
+.hero p.hero-note{font-size:.82rem;color:#a9bacd;margin-top:10px;line-height:1.8}
+.hero-btns{margin-top:30px}
+.hero .btn{display:block;width:100%;text-align:center;background:#1E6FD9;color:#fff;border:0;padding:17px 26px;border-radius:4px;font-weight:800;font-size:.95rem;text-decoration:none}
+.hero .search-wrap{position:absolute;top:34px;left:0;right:0;width:min(1240px,calc(100% - 36px));margin:auto;display:flex;justify-content:flex-start;z-index:3}
+.hero .search-top{position:relative;width:min(600px,100%)}
+.hero .search-ico{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#cfe2fb;pointer-events:none}
+.hero .search{width:100%;padding:14px 50px 14px 18px;border:1px solid rgba(140,180,235,.38);border-radius:6px;font-family:"Cairo",sans-serif;font-size:.92rem;background:rgba(255,255,255,.07);color:#fff;outline:none}
+.hero .search::placeholder{color:rgba(232,241,252,.62)}
+.hero .search:focus{border-color:#4f9bff;background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(79,155,255,.16)}
+
+/* ===== شريط الزراير السبعة ===== */
+.filters-band{background:#f7f8fa;border-top:1px solid #e7ecf2;border-bottom:1px solid #e7ecf2;padding:20px 0;margin:0}
+.filters-band .in{width:min(1240px,calc(100% - 36px));margin:auto}
+.filters-band .filters{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:0;justify-content:stretch}
+.filters-band .filter{border:1px solid #0e141b;background:#0e141b;color:#dfe8f2;padding:12px 8px;width:100%;text-align:center;border-radius:5px;font-family:"Cairo",sans-serif;font-weight:700;font-size:.84rem;cursor:pointer}
+.filters-band .filter:hover{background:#1a2434;border-color:#1a2434;color:#fff}
+.filters-band .filter.active{background:#1E6FD9;border-color:#1E6FD9;color:#fff}
+
+@media (max-width:900px){
+  .nav{display:none}
+  header .topbar .in{height:70px}
+  .strip .in{font-size:.64rem;justify-content:center;text-align:center}
+  .hero .photo{height:auto}
+  .hero .shade{inset:0 0 auto 0;height:calc(100vw * 0.4794);background:linear-gradient(180deg,rgba(8,14,22,0) 0%,rgba(8,14,22,.12) 45%,rgba(8,14,22,.86) 88%,#080e16 100%)}
+  .hero .in{position:static;width:calc(100% - 32px);margin:0 auto;display:block;padding:18px 0 34px}
+  .hero-in{max-width:100%;margin:0;width:100%}
+  .kicker{font-size:.55rem;padding:7px 11px;margin-bottom:14px}
+  .hero h1{font-size:1.75rem;line-height:1.25}
+  .hero p{font-size:.86rem;line-height:1.8;margin-top:14px}
+  .hero p.hero-note{font-size:.7rem;line-height:1.7}
+  .hero-btns{margin-top:18px}
+  .hero .btn{padding:15px 16px;font-size:.9rem}
+  .hero .search-wrap{position:static;width:calc(100% - 32px);margin:0 auto;padding-top:16px}
+  .hero .search-top{width:100%}
+  .filters-band{padding:16px 0}
+  .filters-band .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters-band .filter{flex:1 1 auto;text-align:center;font-size:.74rem;padding:10px 12px}
+}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal.shown{opacity:1;transform:none}
+.hero .photo.reveal{transform:translateY(30px) scale(1.03)}
+.hero .photo.reveal.shown{transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.hero .photo.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.hero .photo,.hero-in,.filters-band'));
+  if(!els.length) return;
+  els.forEach(function(e){ e.classList.add('reveal'); });
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('shown'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+  <style>
+@media (max-width:1080px){
+  .nav{display:none}
+  .hero .photo{height:auto}
+  .hero .shade{inset:0 0 auto 0;height:calc(100vw * 0.4794);background:linear-gradient(180deg,rgba(8,14,22,0) 0%,rgba(8,14,22,.12) 45%,rgba(8,14,22,.86) 88%,#080e16 100%)}
+  .hero .in{position:static;width:calc(100% - 32px);margin:0 auto;display:block;padding:18px 0 34px}
+  .hero-in{max-width:100%;margin:0;width:100%}
+  .hero .search-wrap{position:static;width:calc(100% - 32px);margin:0 auto;padding-top:16px}
+  .hero .search-top{width:100%}
+  .hero h1{font-size:1.9rem}
+  .filters-band .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters-band .filter{flex:1 1 auto;text-align:center;font-size:.74rem;padding:10px 12px}
+}
+</style>
+  <script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.hero .photo,.hero-in,.filters-band'));
+  if(!els.length) return;
+  els.forEach(function(e){ e.classList.add('reveal'); });
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('shown'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+  
+<style>
+@media (max-width:1080px){
+  .filters-band .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters-band .filter{flex:1 1 auto;width:auto;text-align:center;font-size:.74rem;padding:10px 12px}
+}
+</style>
+  <style>
+@media (max-width:1080px){
+  .hero{position:relative;min-height:max(560px,62vw);padding:0}
+  .hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+  .hero .shade{inset:0;height:auto;background:linear-gradient(180deg,rgba(8,14,22,.55) 0%,rgba(8,14,22,.50) 28%,rgba(8,14,22,.92) 68%,#0e141b 100%)}
+  .hero .in{position:absolute;top:auto;bottom:0;left:16px;right:16px;width:auto;margin:0;display:block;padding:0 0 26px}
+  .hero-in{max-width:100%;margin:0;width:100%}
+  .hero .search-wrap{position:absolute;top:18px;left:16px;right:16px;width:auto;margin:0;padding:0;z-index:4}
+  .hero .search-top{width:100%}
+}
+</style>
+  <style>
+@media (max-width:1080px){
+  .strip .in{font-size:.6rem}
+  .hero{position:relative;min-height:max(520px,66vw);padding:0}
+  .hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+  .hero .shade{inset:0;height:auto;background:linear-gradient(180deg,rgba(8,14,22,.20) 0%,rgba(8,14,22,.10) 22%,rgba(8,14,22,.70) 48%,rgba(8,14,22,.95) 72%,#0e141b 100%)}
+  .hero .in{position:absolute;top:auto;bottom:0;left:16px;right:16px;width:auto;margin:0;display:block;padding:0 0 22px}
+  .hero-in{max-width:380px;width:100%;margin:0 0 0 auto;text-align:right}
+  .kicker{font-size:.5rem;padding:6px 10px;margin-bottom:12px;letter-spacing:1.4px}
+  .hero h1{font-size:1.5rem;line-height:1.25}
+  .hero p{font-size:.82rem;line-height:1.8;margin-top:12px}
+  .hero p.hero-note{font-size:.66rem;line-height:1.65;margin-top:8px}
+  .hero-btns{margin-top:16px}
+  .hero .btn{padding:13px 16px;font-size:.85rem;width:100%}
+  .hero .search-wrap{position:absolute;top:18px;left:16px;right:16px;width:auto;margin:0;padding:0;z-index:4}
+  .hero .search-top{width:min(340px,100%)}
+  .filters-band .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters-band .filter{flex:1 1 auto;width:auto;text-align:center;font-size:.72rem;padding:10px 8px}
+}
+</style>
+  <style>
+@media (min-width:641px) and (max-width:1080px){
+  .nav{display:flex}
+}
+@media (max-width:1080px){
+  .strip .in{font-size:.6rem}
+  .hero{position:relative;min-height:0;padding:0;background:#0e141b}
+  .hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+  .hero .shade{inset:0;height:auto;background:linear-gradient(270deg,rgba(8,14,22,.96) 0%,rgba(8,14,22,.93) 26%,rgba(8,14,22,.60) 46%,rgba(8,14,22,.12) 68%,rgba(8,14,22,0) 86%)}
+  .hero .in{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:calc(100% - 32px);margin:0 auto;display:block;padding:76px 0 26px}
+  .hero-in{max-width:380px;width:100%;margin:0 0 0 auto;text-align:right}
+  .kicker{font-size:.5rem;padding:6px 10px;margin-bottom:12px;letter-spacing:1.4px}
+  .hero h1{font-size:1.5rem;line-height:1.25}
+  .hero p{font-size:.82rem;line-height:1.8;margin-top:12px}
+  .hero p.hero-note{font-size:.66rem;line-height:1.65;margin-top:8px}
+  .hero-btns{margin-top:16px}
+  .hero .btn{padding:13px 16px;font-size:.85rem;width:100%}
+  .hero .search-wrap{position:absolute;top:16px;left:16px;right:16px;width:auto;margin:0;padding:0;z-index:4}
+  .hero .search-top{width:min(340px,100%)}
+  .filters-band .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters-band .filter{flex:1 1 auto;width:auto;text-align:center;font-size:.72rem;padding:10px 8px}
+}
+</style>
+  <style>
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+  
+<script>
+(function(){
+  var sel = '.hero-in,.filters-band,.study,.grid .card';
+  var all = function(){ return [].slice.call(document.querySelectorAll(sel)); };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    all().forEach(function(e){ e.classList.add('reveal','shown'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('shown'); io.unobserve(x.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  all().forEach(function(e){ io.observe(e); });
+})();
+</script>
+<style>
+@keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.hero-in > *{animation:riseIn .85s cubic-bezier(.2,.7,.3,1) both;}
+.hero-in > *:nth-child(1){animation-delay:.05s;}
+.hero-in > *:nth-child(2){animation-delay:.15s;}
+.hero-in > *:nth-child(3){animation-delay:.25s;}
+.hero-in > *:nth-child(4){animation-delay:.35s;}
+.hero-in > *:nth-child(5){animation-delay:.45s;}
+.hero .photo{position:absolute;left:0;right:0;top:-45px;height:calc(100% + 90px);width:100%;object-fit:cover;object-position:left center;}
+@media (prefers-reduced-motion:reduce){.hero-in > *{animation:none;}}
+</style>
+<script>
+(function(){
+  var photo = document.querySelector('.hero .photo');
+  if(!photo) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = false;
+  function upd(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = Math.min(y, 420) * 0.16;
+    photo.style.top = (-45 + d).toFixed(1) + 'px';
+    raf = false;
+  }
+  window.addEventListener('scroll', function(){ if(!raf){ raf = true; requestAnimationFrame(upd); } }, {passive:true});
+  upd();
+})();
+</script>
+    <style>
+.card{background:#141a21;border-color:#262e36;box-shadow:0 8px 22px #141a2140;}
+.card h2{color:#f4f7fa;}
+.card p{color:#9aa5b1;}
+.english{color:#8b949e;}
+.key{background:#f2a93b;color:#141a21;}
+.card:hover,.card:focus{outline-color:#f2a93b;}
+</style>
+    <style>
+.card{background:#141a21;border-color:#262e36;box-shadow:0 8px 22px #141a2140;}
+.card h2{color:#f4f7fa;}
+.card p{color:#9aa5b1;}
+.english{color:#8b949e;}
+.key{background:#f2a93b;color:#141a21;}
+.card:hover,.card:focus{outline-color:#f2a93b;}
+.study,.safety{background:#141a21;border:1px solid #262e36;box-shadow:0 8px 22px #141a2140;}
+.study h2,.safety h2{color:#f4f7fa;}
+.study li,.safety p{color:#c6ced7;}
+.study li{border-bottom-color:#2a333d;}
+.study b{color:#f4f7fa;}
+mark{background:none;color:#f2a93b;padding:0;}
+</style>
+    
+<style>
+.card{background:#141a21;border-color:#262e36;box-shadow:0 8px 22px #141a2140;}
+.card h2{color:#f4f7fa;}
+.card p{color:#9aa5b1;}
+.english{color:#8b949e;}
+.key{background:#f2a93b;color:#141a21;}
+.card:hover,.card:focus{outline-color:#f2a93b;}
+.study,.safety{background:#141a21;border:1px solid #262e36;box-shadow:0 8px 22px #141a2140;}
+.study h2,.safety h2{color:#f4f7fa;}
+.study li,.safety p{color:#c6ced7;}
+.study li{border-bottom-color:#2a333d;}
+.study b{color:#f4f7fa;}
+mark{background:none;color:#f2a93b;padding:0;}
+.dialog{background:#141a21;border:1px solid #262e36;}
+.close{background:#232c35;color:#f4f7fa;}
+.modal-title{color:#f4f7fa;}
+.info-block h3{color:#f2a93b;}
+.info-block p{color:#c6ced7;}
+.info-en{color:#8b949e;}
+.short-box{background:#1b232b;border-color:#2a333d;}
+.short-box h3{color:#f4f7fa;}
+.short-caption{color:#8b949e;}
+.short-key{background:#f2a93b;color:#141a21;}
+.short-screen{background:radial-gradient(circle at top,#1f2a33,#0f151b 72%);}
+</style>
+    <style>
+.modal{background:#0d2a52e0;}
+</style>
+    
+<script>
+(function(){
+  var map = {"افتحيه":"افتحه","استخدمي":"استخدم","واتبعي":"واتبع","افتحي":"افتح","اضغطي":"اضغط","شغّلي":"شغّل","ابحثي":"ابحث","ارفعي":"ارفع"};
+  var keys = Object.keys(map).sort(function(a,b){return b.length-a.length;});
+  var re = new RegExp(keys.join("|"),"g");
+  function fix(node){
+    if(node.nodeType===3){
+      var t=node.nodeValue;
+      var n=t.replace(re,function(m){return map[m];});
+      if(n!==t) node.nodeValue=n;
+    } else if(node.nodeType===1 && !/^(SCRIPT|STYLE)$/.test(node.tagName)){
+      for(var i=0;i<node.childNodes.length;i++) fix(node.childNodes[i]);
+    }
+  }
+  function run(){ if(document.body) fix(document.body); }
+  run();
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+    <style>
+/* حركة الصفحة الأولى: بارالاكس في الهيرو + ظهور العناصر */
+.hero .photo,
+.hero .photo.reveal,
+.hero .photo.reveal.shown{transform:translateY(var(--py,0px)) scaleY(1.14);transform-origin:center;will-change:transform}
+.hero .shade{z-index:1}
+.hero .in{z-index:2}
+.reveal2{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal2.shown{opacity:1;transform:none}
+@media (max-width:900px){
+  .hero .photo,.hero .photo.reveal,.hero .photo.reveal.shown{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .photo,.hero .photo.reveal,.hero .photo.reveal.shown{transform:scaleY(1.14)}
+  .reveal2{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero');
+  var tick = false;
+  function move(){
+    tick = false;
+    if(!hero) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var p = Math.max(-30, Math.min(30, y * 0.25));
+    hero.style.setProperty('--py', p + 'px');
+  }
+  window.addEventListener('scroll', function(){ if(!tick){ tick = true; window.requestAnimationFrame(move); } }, {passive:true});
+  move();
+
+  var els = [].slice.call(document.querySelectorAll('.hero-in,.hero-btns,.filters-band,.filter,.card,.part,.step,.grid > *'));
+  els = els.filter(function(e){ return !e.classList.contains('reveal'); });
+  if(!els.length) return;
+  els.forEach(function(e,i){ e.classList.add('reveal2'); e.style.transitionDelay = ((i % 4) * 0.07) + 's'; });
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('shown'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+<style>
+/* ===== عرض الصفحة زي الديسكتوب على أي شاشة ===== */
+.hero{position:relative!important;overflow:hidden!important;background:#080e16!important;padding:0!important;width:100%!important;max-width:none!important;margin:0!important;display:block!important;min-height:0!important}
+.hero .photo{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;display:block!important;width:100%!important;height:auto!important;object-fit:cover!important;transform-origin:center!important;z-index:0!important}
+.hero .shade{position:absolute!important;inset:0!important;height:auto!important;z-index:1!important;background:linear-gradient(270deg,rgba(8,14,22,.94) 0%,rgba(8,14,22,.90) 24%,rgba(8,14,22,.70) 36%,rgba(8,14,22,.30) 45%,rgba(8,14,22,0) 53%)!important}
+.hero .in{position:absolute!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:min(1240px,calc(100% - 36px))!important;margin:auto!important;display:flex!important;align-items:center!important;padding:0!important;z-index:2!important}
+.hero-in{max-width:520px!important;width:auto!important;margin-left:auto!important;margin-right:0!important;padding:0!important;text-align:right!important}
+.hero .search-wrap{position:absolute!important;top:34px!important;left:0!important;right:0!important;width:min(1240px,calc(100% - 36px))!important;margin:0 auto!important;display:flex!important;justify-content:flex-start!important;z-index:3!important}
+</style>
+
+<style>
+/* منع المتصفح من تكبير الخط من نفسه */
+html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;-moz-text-size-adjust:100%!important}
+body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+</style>
+</body>
+</html>
